@@ -1,6 +1,6 @@
 # Quietframe UI
 
-A reusable React component library for quiet, native-feeling content libraries and AI workspaces. Quietframe translates the visual language of macOS note tools into semantic tokens and composable components rather than one fixed application shell.
+A reusable React component library for quiet, native-feeling web applications. Quietframe provides semantic tokens and composable components rather than one fixed application shell.
 
 ## What is included
 
@@ -16,8 +16,8 @@ A reusable React component library for quiet, native-feeling content libraries a
 - Application navigation: library sidebar, folders, nested items, counters, notifications, and recents.
 - Content library: note cards, new-note cards, grouped sections, and responsive grids.
 - AI workspace: prompt cards, linked references, responses, model picker, attachments, and composer.
-- Responsive three-pane workspace shell matching the reference composition.
-- One consolidated Storybook component catalogue plus composed dashboard, triage, research, and writing examples.
+- A responsive multi-pane workspace shell for content-heavy products.
+- One consolidated Storybook component catalogue plus composed analytics, account settings, and product catalogue examples.
 - Storybook accessibility checks and story-based browser tests.
 
 ## Development
@@ -99,7 +99,7 @@ src/
     primitives/   controls and status elements
     shell/        responsive workspace composition
     theme/        theme context and toggle
-  examples/       dashboard and composed UX pattern examples
+  examples/       composed, generic website UX patterns
   lib/            shared utilities
   stories/        Storybook documentation and examples
   styles/         semantic tokens and generated Tailwind source
@@ -108,7 +108,7 @@ src/
 ## Design principles
 
 1. **Quiet density** — useful information remains visible without oversized controls or ornamental cards.
-2. **Stable spatial context** — navigation, content, and assistant each occupy predictable regions.
+2. **Stable spatial context** — navigation, content, and supporting tools occupy predictable regions.
 3. **Soft hierarchy** — tone, spacing, and subtle borders do more work than heavy shadows.
 4. **Semantic color** — folder orange, AI blue, warning yellow, and destructive red are reserved for meaning.
 5. **Composition before templates** — exported pieces can be rearranged for different products without forking the library.
@@ -116,7 +116,6 @@ src/
 ## Storybook map
 
 - **Components / All components** — every public visual building block on one page, including live overlay and menu interactions.
-- **Examples / Dashboard** — the original notes workspace composition in light and dark themes.
-- **Examples / Inbox triage** — prioritisation, status and AI-assisted reply planning.
-- **Examples / Research synthesis** — cross-source themes, evidence and assistant synthesis.
-- **Examples / Focused writing** — document editing with a persistent rewriting sidecar.
+- **Examples / Analytics dashboard** — metrics, charts, progress, team context, transactions, menus, and pagination.
+- **Examples / Account settings** — profile forms, preferences, security, billing, feedback, tabs, and a destructive dialog.
+- **Examples / Product catalogue** — inventory summaries, filters, tables, product states, and a multi-step creation dialog.

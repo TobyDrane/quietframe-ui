@@ -163,8 +163,8 @@ function CatalogueSection({
 function ComponentCatalogue() {
   const [model, setModel] = React.useState('reasoning')
   const [attachments, setAttachments] = React.useState([
-    { id: 'image', name: 'tokyo.jpg', type: 'image' as const },
-    { id: 'file', name: 'itinerary.pdf', type: 'file' as const },
+    { id: 'image', name: 'brand-mark.png', type: 'image' as const },
+    { id: 'file', name: 'project-brief.pdf', type: 'file' as const },
   ])
   const [notificationsEnabled, setNotificationsEnabled] = React.useState(true)
   const [compactDensity, setCompactDensity] = React.useState(false)
@@ -178,7 +178,7 @@ function ComponentCatalogue() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Quietframe UI</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em]">Components</h1>
             <p className="mt-2 max-w-xl text-[13px] leading-5 text-muted">
-              Every reusable building block used across the dashboard and example workflows, shown together in one catalogue.
+              Every reusable building block used across the generic example workflows, shown together in one catalogue.
             </p>
           </div>
           <div className="flex items-center gap-3 rounded-lg border border-border bg-panel px-4 py-3 shadow-card">
@@ -207,8 +207,8 @@ function ComponentCatalogue() {
                 <div>
                   <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-subtle">Icon actions</p>
                   <div className="flex items-center gap-2">
-                    <IconButton label="Add note"><Plus /></IconButton>
-                    <IconButton label="Open library"><BookOpen /></IconButton>
+                    <IconButton label="Create item"><Plus /></IconButton>
+                    <IconButton label="Browse resources"><BookOpen /></IconButton>
                     <IconButton label="Grid view"><Grid2X2 /></IconButton>
                     <IconButton label="More actions"><MoreHorizontal /></IconButton>
                   </div>
@@ -234,16 +234,16 @@ function ComponentCatalogue() {
               <div className="border-t border-border pt-5">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-subtle">Attachments</p>
                 <div className="flex flex-wrap gap-2">
-                  <AttachmentChip name="tokyo.jpg" type="image" onRemove={() => undefined} />
-                  <AttachmentChip name="itinerary.pdf" onRemove={() => undefined} />
-                  <AttachmentChip name="research-notes.md" />
+                  <AttachmentChip name="brand-mark.png" type="image" onRemove={() => undefined} />
+                  <AttachmentChip name="project-brief.pdf" onRemove={() => undefined} />
+                  <AttachmentChip name="requirements.md" />
                 </div>
               </div>
             </div>
           </div>
           <div className="mt-4 grid gap-4 rounded-xl border border-border bg-card p-6 shadow-card md:grid-cols-2">
-            <SearchField placeholder="Search your library…" shortcut="⌘K" />
-            <SearchField intelligent placeholder="Search notes or ask your library…" shortcut="⌘K" />
+            <SearchField placeholder="Search your workspace…" shortcut="⌘K" />
+            <SearchField intelligent placeholder="Search or ask a question…" shortcut="⌘K" />
           </div>
         </CatalogueSection>
 
@@ -303,13 +303,13 @@ function ComponentCatalogue() {
               <CardContent className="grid gap-5 sm:grid-cols-2">
                 <TextField label="Email address" type="email" leading={<Mail />} placeholder="you@example.com" description="Used for account notifications." />
                 <TextField label="Workspace slug" defaultValue="quietframe-design" trailing={<KeyboardKey>⌘K</KeyboardKey>} />
-                <TextField label="Project name" defaultValue="Launch narrative" error="A project with this name already exists." />
+                <TextField label="Project name" defaultValue="Website redesign" error="A project with this name already exists." />
                 <SelectField label="Default view" defaultValue="grid" description="Applied when the workspace opens.">
                   <option value="grid">Grid</option>
                   <option value="list">List</option>
                   <option value="columns">Columns</option>
                 </SelectField>
-                <TextArea containerClassName="sm:col-span-2" label="Description" placeholder="Describe what this workspace is for…" description="Markdown is supported." defaultValue="A shared place for launch research, narrative drafts and decisions." />
+                <TextArea containerClassName="sm:col-span-2" label="Description" placeholder="Describe what this workspace is for…" description="Markdown is supported." defaultValue="A shared place for project briefs, customer feedback, and delivery decisions." />
               </CardContent>
             </Card>
 
@@ -474,7 +474,7 @@ function ComponentCatalogue() {
                   <BreadcrumbList>
                     <BreadcrumbItem><BreadcrumbLink href="#">Workspaces</BreadcrumbLink></BreadcrumbItem>
                     <BreadcrumbSeparator />
-                    <BreadcrumbItem><BreadcrumbLink href="#">Launch narrative</BreadcrumbLink></BreadcrumbItem>
+                    <BreadcrumbItem><BreadcrumbLink href="#">Website redesign</BreadcrumbLink></BreadcrumbItem>
                     <BreadcrumbSeparator />
                     <BreadcrumbItem><BreadcrumbCurrent>Research</BreadcrumbCurrent></BreadcrumbItem>
                   </BreadcrumbList>
@@ -487,11 +487,11 @@ function ComponentCatalogue() {
                   </TabsList>
                   <TabsContent value="overview" className="rounded-lg border border-border bg-panel/50 p-4">
                     <Text weight="medium">Workspace overview</Text>
-                    <Text className="mt-1" size="xs" tone="subtle">Twelve notes, three sources and four collaborators are active.</Text>
+                    <Text className="mt-1" size="xs" tone="subtle">Twelve tasks, three milestones and four collaborators are active.</Text>
                   </TabsContent>
                   <TabsContent value="activity" className="rounded-lg border border-border bg-panel/50 p-4">
                     <Text weight="medium">Recent activity</Text>
-                    <Text className="mt-1" size="xs" tone="subtle">Maya updated the launch brief eight minutes ago.</Text>
+                    <Text className="mt-1" size="xs" tone="subtle">Maya updated the project brief eight minutes ago.</Text>
                   </TabsContent>
                   <TabsContent value="permissions" className="rounded-lg border border-border bg-panel/50 p-4">
                     <Text weight="medium">Permissions</Text>
@@ -534,31 +534,31 @@ function ComponentCatalogue() {
             <div className="h-[620px] overflow-hidden rounded-window border border-border shadow-window">
               <Sidebar aria-label="Component catalogue navigation" className="h-full border-r-0">
                 <SidebarSection spacing="tight">
-                  <SidebarItem label="Pinned" icon={Pin} count={7} />
-                  <SidebarItem label="All Cloud" icon={Cloud} count={6} />
-                  <SidebarItem label="Recently Deleted" icon={Trash2} count={9} />
+                  <SidebarItem label="Overview" icon={Pin} count={7} />
+                  <SidebarItem label="Projects" icon={Cloud} count={6} />
+                  <SidebarItem label="Archive" icon={Trash2} count={9} />
                   <SidebarItem label="Notifications" icon={Bell} badge={6} />
                   <SidebarItem label="Settings" icon={Settings} />
                 </SidebarSection>
-                <SidebarSection title="Folders" spacing="loose">
-                  <SidebarFolder label="Cloud" active />
-                  <SidebarFolder label="Personal" expanded />
-                  <SidebarItem label="Journal" icon={NotebookPen} depth={1} trailing={<Star className="size-3.5 fill-warning-solid text-warning-solid" />} />
-                  <SidebarFolder label="Work" expanded />
-                  <SidebarItem label="Meeting Notes" icon={FileText} depth={1} />
+                <SidebarSection title="Workspace" spacing="loose">
+                  <SidebarFolder label="Company" active />
+                  <SidebarFolder label="Website redesign" expanded />
+                  <SidebarItem label="Project brief" icon={NotebookPen} depth={1} trailing={<Star className="size-3.5 fill-warning-solid text-warning-solid" />} />
+                  <SidebarFolder label="Mobile app" expanded />
+                  <SidebarItem label="Release plan" icon={FileText} depth={1} />
                   <SidebarItem label="Inbox" icon={Inbox} depth={1} />
                 </SidebarSection>
                 <SidebarSection title="Recents" spacing="loose">
-                  <SidebarRecent title="Morning Routine — Week 3" />
-                  <SidebarRecent title="Tokyo Trip Packing List" />
-                  <SidebarRecent title="Book Club — October Picks" />
+                  <SidebarRecent title="Q3 planning brief" />
+                  <SidebarRecent title="Customer feedback" />
+                  <SidebarRecent title="Weekly team update" />
                 </SidebarSection>
               </Sidebar>
             </div>
             <div className="overflow-hidden rounded-window border border-border bg-background shadow-window">
-              <WorkspaceToolbar title="All Notes" view="grid" onViewChange={() => undefined} onShare={() => undefined} />
+              <WorkspaceToolbar title="Projects" view="grid" onViewChange={() => undefined} onShare={() => undefined} />
               <div className="space-y-4 p-5">
-                <SearchField intelligent placeholder="Search notes or ask your library…" shortcut="⌘K" />
+                <SearchField intelligent placeholder="Search projects or ask a question…" shortcut="⌘K" />
                 <div className="rounded-lg border border-dashed border-border-strong bg-panel/40 px-5 py-16 text-center">
                   <Grid2X2 className="mx-auto size-5 text-subtle" />
                   <p className="mt-3 text-[12px] font-medium">Workspace content area</p>
@@ -576,7 +576,7 @@ function ComponentCatalogue() {
                 <div className="flex items-start gap-3">
                   <div className="flex size-9 items-center justify-center rounded-lg bg-accent-soft text-accent"><Layers3 className="size-4" /></div>
                   <div className="min-w-0 flex-1">
-                    <CardTitle>Launch narrative</CardTitle>
+                    <CardTitle>Website redesign</CardTitle>
                     <CardDescription>A reusable card surface with structured regions.</CardDescription>
                   </div>
                 </div>
@@ -610,13 +610,13 @@ function ComponentCatalogue() {
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium text-foreground">Launch brief</TableCell>
+                    <TableCell className="font-medium text-foreground">Project brief</TableCell>
                     <TableCell>Maya Chen</TableCell>
                     <TableCell><Badge tone="success">Ready</Badge></TableCell>
                     <TableCell className="text-right">8 min ago</TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium text-foreground">Research synthesis</TableCell>
+                    <TableCell className="font-medium text-foreground">Customer feedback</TableCell>
                     <TableCell>Toby Drane</TableCell>
                     <TableCell><Badge tone="warning">Review</Badge></TableCell>
                     <TableCell className="text-right">Yesterday</TableCell>
@@ -654,8 +654,8 @@ function ComponentCatalogue() {
                 <CardDescription>Transient confirmation and determinate background work.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-5">
-                <Toast tone="success" title="Note saved" description="The itinerary is now in Personal / Travel." onDismiss={() => undefined} />
-                <Progress value={68} label="Generating research synthesis" showValue />
+                <Toast tone="success" title="Changes saved" description="The project settings are up to date." onDismiss={() => undefined} />
+                <Progress value={68} label="Importing customer records" showValue />
                 <div className="space-y-2 rounded-lg border border-border bg-panel/45 p-4">
                   <div className="flex items-center gap-3">
                     <Skeleton className="size-9 rounded-full" />
@@ -670,18 +670,18 @@ function ComponentCatalogue() {
             <EmptyState
               className="lg:col-span-2"
               icon={<Archive />}
-              title="No archived notes"
-              description="Notes you archive will stay searchable here. You can restore them at any time."
-              action={<Button size="sm" variant="outline"><Upload className="size-3.5" /> Import notes</Button>}
+              title="No archived projects"
+              description="Projects you archive will stay searchable here. You can restore them at any time."
+              action={<Button size="sm" variant="outline"><Upload className="size-3.5" /> Import projects</Button>}
             />
           </div>
         </CatalogueSection>
 
         <CatalogueSection title="Cards & collections" description="Cards support creation, selection, semantic accents and grouped note collections.">
           <div className="rounded-xl border border-border bg-background p-5 shadow-card">
-            <NoteSection title="Quick Notes" marker="ring" onAdd={() => undefined}>
+            <NoteSection title="Recent items" marker="ring" onAdd={() => undefined}>
               <NewNoteCard />
-              <NoteCard title="Grocery List" accent="warning" timestamp="2 minutes ago" body={'Pick up before Saturday.\n\n– Sourdough loaf\n– Aged cheddar\n– Sparkling water'} />
+              <NoteCard title="Project checklist" accent="warning" timestamp="2 minutes ago" body={'Before kickoff:\n\n– Confirm scope\n– Assign owners\n– Share the timeline'} />
               <NoteCard selected title="Selected note" accent="accent" timestamp="12 hours ago" body={'Selection uses a quiet accent ring while keeping the content hierarchy stable.'} />
             </NoteSection>
             <NoteSection className="mt-5" title="Project notes" marker="accent" onAdd={() => undefined}>
@@ -718,14 +718,14 @@ function ComponentCatalogue() {
                 }
               >
                 <AssistantPrompt>
-                  Summarise <AssistantReference>Tokyo Trip · May</AssistantReference> and pull in relevant items from <AssistantReference>Grocery List</AssistantReference>.
+                  Summarise <AssistantReference>Q3 planning brief</AssistantReference> and pull in open risks from <AssistantReference>Project tracker</AssistantReference>.
                 </AssistantPrompt>
-                <AssistantResponse title="Tokyo Trip · Quick Itinerary" onSave={() => undefined} onCopy={() => undefined} onEdit={() => undefined}>
+                <AssistantResponse title="Q3 plan · Executive summary" onSave={() => undefined} onCopy={() => undefined} onEdit={() => undefined}>
                   <div>
-                    <h4 className="mb-1 font-semibold text-foreground">Arrival & Shinjuku Base</h4>
-                    <p>Check into Shinjuku Granbell and keep the first evening deliberately light.</p>
+                    <h4 className="mb-1 font-semibold text-foreground">Primary objective</h4>
+                    <p>Improve activation by simplifying setup and making the first useful result visible sooner.</p>
                   </div>
-                  <p>Start Day 2 at Tsukiji before heading to teamLab Planets in the afternoon.</p>
+                  <p>The main delivery risk is the analytics migration; assign an owner before the planning review.</p>
                 </AssistantResponse>
               </AssistantPanel>
             </div>
